@@ -1,9 +1,9 @@
 /* PumpgunStudios — shared palette, type, and page furniture. */
 :root {
   color-scheme: dark;
-  --bg: #101716; --bg-surface: #18211f; --bg-elevated: #202b27;
-  --text: #eceee8; --text-dim: #c0c9c4; --muted: #a4b0ab;
-  --accent: #79cbb3; --accent-dim: #a0dfcc; --border: #34443e; --danger: #edaaa0;
+  --bg: #0D0E11; --bg-surface: #16181D; --bg-elevated: #20242B;
+  --text: #F4F3EE; --text-dim: #C5C9D0; --muted: #A5ADB8;
+  --accent: #62D9FF; --accent-dim: #A6EAFF; --border: #353D47; --danger: #edaaa0;
   --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --font-mono: 'Cascadia Code', Consolas, monospace;
   --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;

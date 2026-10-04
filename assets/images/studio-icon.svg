@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="512" height="512" viewBox="0 0 512 512" version="1.1" id="pumpgun-studios-logo" role="img" aria-labelledby="logo-title logo-desc" inkscape:version="1.4.4">
+  <title id="logo-title">Pumpgun Studios — svg/icon-transparent</title>
+  <desc id="logo-desc">Manually reconstructed from the large top-left primary reference. Independent P, G, wordmark, tagline, and background layers. All symbol variants share one canonical path geometry.</desc>
+  <sodipodi:namedview id="document-view" pagecolor="#0D0E11" borderopacity="0.25" inkscape:document-units="px" />
+  <defs>
+    <linearGradient id="p-metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="122">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#f0f3f3" />
+      <stop offset="54%" stop-color="#c4edf7" />
+      <stop offset="64%" stop-color="#62D9FF" />
+      <stop offset="100%" stop-color="#32c9ee" />
+    </linearGradient>
+    <linearGradient id="g-metal" gradientUnits="userSpaceOnUse" x1="0" y1="102" x2="0" y2="198">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#f4f3ee" />
+      <stop offset="100%" stop-color="#c7d1dc" />
+    </linearGradient>
+    <linearGradient id="cyan" gradientUnits="userSpaceOnUse" x1="300" y1="39" x2="450" y2="100">
+      <stop offset="0%" stop-color="#62D9FF" />
+      <stop offset="55%" stop-color="#38cef4" />
+      <stop offset="100%" stop-color="#25bdeb" />
+    </linearGradient>
+    <linearGradient id="text-metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="70">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#f4f3ee" />
+      <stop offset="100%" stop-color="#c7d1dc" />
+    </linearGradient>
+    <linearGradient id="text-cyan" gradientUnits="userSpaceOnUse" x1="425" y1="0" x2="729" y2="70">
+      <stop offset="0%" stop-color="#47d7f7" />
+      <stop offset="100%" stop-color="#25bcec" />
+    </linearGradient>
+    <linearGradient id="surface" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="500">
+      <stop offset="0%" stop-color="#18232b" />
+      <stop offset="100%" stop-color="#080c10" />
+    </linearGradient>
+    <clipPath id="p-flat-accent-clip" clipPathUnits="userSpaceOnUse">
+      <rect x="0" y="78" width="300" height="44" />
+    </clipPath>
+  </defs>
+  <g id="background" style="display:none" inkscape:groupmode="layer" inkscape:label="Background — optional">
+    <rect x="0" y="0" width="512" height="512" rx="0" fill="#0D0E11" />
+  </g>
+  <g id="pg-p" inkscape:groupmode="layer" inkscape:label="P — slide independently">
+    <g id="p-placement" transform="translate(48.175 171.85) scale(0.85)">
+      <g id="p-body-layer" inkscape:groupmode="layer" inkscape:label="P body">
+        <path id="p-body" d="M45 0 H260 C285 0 298 21 293 41 C292 46 288 60 284 72 L271 103 C263 117 249 122 228 122 H90 L114 78 H205 C215 78 218 74 221 65 L222 60 C224 53 221 47 213 47 H27 Z" fill="url(#p-metal)" />
+      </g>
+      <g id="p-accents" inkscape:groupmode="layer" inkscape:label="P speed pieces">
+        <path id="p-speed-block" d="M18 78 H72 L49 122 H0 Z" fill="url(#cyan)" />
+        <path id="p-speed-bar" d="M84 78 H101 L78 122 H61 Z" fill="url(#cyan)" />
+      </g>
+    </g>
+  </g>
+  <g id="pg-g" inkscape:groupmode="layer" inkscape:label="G — slide independently">
+    <g id="g-placement" transform="translate(48.175 171.85) scale(0.85)">
+      <g id="g-body-layer" inkscape:groupmode="layer" inkscape:label="G body">
+        <path id="g-body" d="M338 102 H465 L439 172 C433 188 422 198 403 198 H170 C145 198 128 187 137 163 L145 138 H207 L202 151 C199 157 203 162 212 162 H367 C376 162 379 158 382 150 L384 138 H324 Z" fill="url(#g-metal)" />
+      </g>
+      <g id="g-accents" inkscape:groupmode="layer" inkscape:label="G cyan top bar">
+        <path id="g-accent" d="M321 39 H489 L475 72 Q472 80 463 80 H307 Z" fill="url(#cyan)" />
+      </g>
+    </g>
+  </g>
+</svg>

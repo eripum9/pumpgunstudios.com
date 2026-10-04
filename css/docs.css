@@ -215,7 +215,7 @@
   border-left: 2px solid var(--accent);
   border-radius: 0;
   color: var(--text-dim);
-  background: rgba(121, 203, 179, 0.055);
+  background: rgba(98, 217, 255, 0.055);
   font-size: 0.94rem;
   line-height: 1.68;
 }
@@ -234,7 +234,7 @@
   border: 1px solid var(--border);
   border-radius: 2px;
   color: var(--text-dim);
-  background: #0c1210;
+  background: #090B0E;
   font: 0.84rem/1.65 var(--font-mono);
   white-space: pre;
   overscroll-behavior-inline: contain;
