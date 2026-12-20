@@ -16,13 +16,35 @@
     <details class="wiki-navigation" open><summary>Documentation</summary><nav class="wiki-sidebar" aria-label="Wiki navigation"><a href="../">Wiki Home</a><a href="../features/privacy-controls/">Privacy Controls</a><a class="active" aria-current="page" href="./">Privacy</a><a href="../security/">Security</a><a href="../faq/">Q&amp;A</a></nav></details>
     <article>
       <a href="../" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Wiki</a>
-      <div class="wiki-kicker">Privacy</div><h1 class="wiki-title">What the app reads and sends</h1><p class="wiki-lede">Amazon Music RPC is built to show Amazon Music playback on Discord while keeping sensitive controls visible.</p>
-      <section class="wiki-section"><h2>What stays local</h2><ul><li>Enhanced metadata reads the Amazon Music desktop app locally.</li><li>Windows media metadata is read locally as fallback.</li><li>Notification fallback reads Windows notifications locally and only uses Amazon Music notification text.</li><li>Settings, logs, and diagnostics are stored on your device.</li></ul></section>
-      <section class="wiki-section"><h2>What can be sent out</h2><ul><li>Discord receives the Rich Presence fields needed to show status.</li><li>Last.fm receives scrobbles only if enabled.</li><li>ListenBrainz receives scrobbles only if enabled.</li><li>Deezer and iTunes can receive search terms for fallback matching or artwork lookup.</li><li>GitHub is contacted for update checks.</li></ul></section>
-      <section class="wiki-section"><h2>Tokens</h2><p>Last.fm session keys and ListenBrainz tokens are migrated out of the normal config into Windows Credential Manager. If Credential Manager is unavailable, the app uses a DPAPI-protected fallback. Diagnostics and log views redact known token values, normal exports omit them, and Settings includes a clear-token action.</p></section>
-      <section class="wiki-section"><h2>Network controls</h2><p>Automatic update checks, Deezer lookup, and iTunes artwork fallback can be controlled independently under Network &amp; Updates. Diagnostics keeps a bounded history of provider, operation, result, and time without storing lookup text or tokens.</p></section>
-      <section class="wiki-section"><h2>Private session</h2><p>Private session clears Discord presence and can stop scrobbling while it is enabled. Keyword filters can hide specific tracks.</p></section>
-      <section class="wiki-section"><h2>Fallback-only mode</h2><p>Turn off Enhanced Amazon metadata in Settings. Leave Notification enrichment off too if you also want to avoid Windows notification access.</p></section>
+      <div class="wiki-kicker">Privacy</div><h1 class="wiki-title">What the app reads and sends</h1>
+      <p class="wiki-lede">RPC reads playback on your device. The services you enable determine which details leave it.</p>
+      <section class="wiki-section">
+        <h2>Playback on Windows</h2>
+        <p>Enhanced metadata reads the local Amazon Music app. Other local processes could access the debugging interface while it is open. To close it, disable <strong>Enhanced Amazon metadata</strong> and reopen Amazon Music normally.</p>
+        <p>Fallback mode reads Windows media controls. <strong>Notification fallback</strong> is off by default. If enabled, RPC reads Windows notifications locally and uses only Amazon Music notifications to supplement track details.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Sharing and lookups</h2>
+        <p>Discord receives title, artist, album, artwork URL, playback state and timing through the desktop client. Last.fm and ListenBrainz receive listening activity only when enabled.</p>
+        <p>Settings → Network &amp; Updates has separate controls for automatic GitHub update checks, Deezer lookups and iTunes artwork searches. Each enabled lookup provider can receive track and artist search terms.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Private session</h2>
+        <p><a href="../features/privacy-controls/">Private session</a> clears your Discord presence. Enable <strong>Disable scrobbling while private</strong> to pause submissions too. Keyword filters can hide individual tracks. Data previously accepted by a service cannot be recalled by RPC.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Settings and credentials</h2>
+        <p>Windows v6 stores <code>config-v6.json</code> and separate per-user DPAPI-protected credentials under <code>%APPDATA%\dev.eripum9.amazonmusicrpc.v6</code>. Uninstalling v6 leaves this profile intact. Use Settings → Scrobbling to clear credentials before uninstalling if needed.</p>
+        <p>During <a href="../getting-started/#migration">v5 migration</a>, setup reads Windows Credential Manager, the v5 DPAPI fallback or older inline settings. It verifies the copy locally and retains the old profile and accounts.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Diagnostics</h2>
+        <p>Session events show the service, operation, result and time of recent requests. Known tokens are redacted. Review any <a href="../features/diagnostics-logs/">exported report</a> before sharing it.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>macOS beta</h2>
+        <p>The beta uses the login Keychain for secrets. It accepts Now Playing fallback data only from the official Amazon Music app. Close and reopen Amazon Music normally to remove an existing debugging listener.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

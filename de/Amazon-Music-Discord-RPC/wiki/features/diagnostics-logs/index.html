@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Diagnose und Protokolle – Amazon Music RPC Wiki</title>
-  <link rel="canonical" href="https://pumpgunstudios.com/de/Amazon-Music-Discord-RPC/wiki/features/diagnostics-logs/" /><meta name="description" content="Diagnose, Protokolle, Selbsttests und Fehlermeldungen in Amazon Music RPC." />  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+  <link rel="canonical" href="https://pumpgunstudios.com/de/Amazon-Music-Discord-RPC/wiki/features/diagnostics-logs/" /><meta name="description" content="Prüfe Verbindungen und Sitzungsereignisse und exportiere einen bereinigten Bericht in Amazon Music RPC v6." />  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/docs.css" />
@@ -16,12 +16,20 @@
     <details class="wiki-navigation" open><summary>Dokumentation</summary><nav class="wiki-sidebar" aria-label="Wiki-Navigation"><a href="/de/Amazon-Music-Discord-RPC/wiki/">Wiki-Startseite</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/">Funktionen</a><a class="active" aria-current="page" href="/de/Amazon-Music-Discord-RPC/wiki/features/diagnostics-logs/">Diagnose und Protokolle</a><a href="/de/Amazon-Music-Discord-RPC/wiki/troubleshooting/">Fehlerbehebung</a><a href="/de/Amazon-Music-Discord-RPC/wiki/security/">Sicherheit</a></nav></details>
     <article>
       <a href="/de/Amazon-Music-Discord-RPC/wiki/features/" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Zurück zu den Funktionen</a>
-      <div class="wiki-kicker">Funktion</div><h1 class="wiki-title">Diagnose und Protokolle</h1><p class="wiki-lede">Das Diagnosefenster zeigt auf einen Blick, was verbunden ist, welche Quelle aktiv ist und was die App gerade macht.</p>
-      <section class="wiki-section"><h2>Anzeigen</h2><p>RPC-Status, Discord-Verbindung, Metadatenquelle, Status der erweiterten Metadaten, Amazify-Integration, Albumcover, Scrobbling, kürzlich erfolgte bereinigte Netzwerkaktivität, Status der Geheimnisablage, Protokollverlauf, Live-Konsolenausgabe und Fehlermeldungen.</p></section>
-      <section class="wiki-section"><h2>Entwicklungstests</h2><p>Der Testbereich ist für die Entwicklung gedacht. Vor der Anzeige warnt die App normale Nutzer. Nach Bestätigung lässt sich der Hinweis ausblenden.</p></section>
-      <section class="wiki-section"><h2>Protokolle</h2><p>Durch rotierende Protokolle bleiben ältere Einträge verfügbar, während der Speicherbedarf begrenzt wird. Nach Erreichen des eingestellten Verlaufs werden ältere Protokolle entfernt.</p></section>
-      <section class="wiki-section"><h2>Problem melden</h2><p>Der Button zum Melden eines Problems öffnet die GitHub-Issue-Seite. Falls hilfreich, gib die App-Version, die Windows-Version, die Metadatenquelle und den Discord-Status an und füge bereinigte Protokolle bei.</p></section>
-      <section class="wiki-section"><h2>Datenschutzhinweise</h2><p>Die Diagnose entfernt bekannte Tokenwerte und speichert keine Texte aus Netzwerksuchen. Prüfe Protokolle trotzdem, bevor du Screenshots oder Text öffentlich teilst.</p></section>
+      <div class="wiki-kicker">Funktion</div><h1 class="wiki-title">Diagnose und Protokolle</h1>
+      <p class="wiki-lede">Öffne Diagnostics im Windows-Infobereich. Dort siehst du, was RPC erkennt und ob die Verbindung zu Discord steht.</p>
+      <section class="wiki-section">
+        <h2>Aktuelle Sitzung prüfen</h2>
+        <p>Wenn die Erkennung gestoppt ist, wähle im Infobereich <strong>Start RPC</strong>. Spiele einen Titel ab und klicke auf <strong>Refresh</strong>. Prüfe Metadatenquelle, Discord-Verbindung und Scrobbling-Status. Unter <strong>Tests</strong> siehst du den aktuellen Zustand.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Letzte Aktivitäten</h2>
+        <p>Die Diagnose gilt für die aktuelle Sitzung. Bei Netzwerkanfragen siehst du Dienst, Vorgang, Ergebnis und Uhrzeit. Suchanfragen und Anmeldetokens bleiben ausgeblendet. Exportiere den Bericht vor dem Beenden, wenn du ihn behalten möchtest.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Problem melden</h2>
+        <p>Wähle <strong>Export Report</strong> und prüfe den bereinigten Bericht. <strong>Report Issue</strong> öffnet GitHub. Nenne App- und Windows-Version, die Schritte zum Nachstellen und relevante Details. Veröffentliche keine Zugangsdaten oder privaten Dateien.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

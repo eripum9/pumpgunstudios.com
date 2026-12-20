@@ -16,13 +16,24 @@
     <details class="wiki-navigation" open><summary>Documentation</summary><nav class="wiki-sidebar" aria-label="Wiki navigation"><a href="../../">Wiki Home</a><a href="../">Features</a><a href="../discord-presence/">Discord Presence</a><a class="active" aria-current="page" href="./">Enhanced Metadata</a><a href="../fallback-metadata/">Fallback Metadata</a><a href="../../privacy/">Privacy</a></nav></details>
     <article>
       <a href="../" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Features</a>
-      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Enhanced Metadata</h1><p class="wiki-lede">Enhanced metadata is the recommended source because it reads richer playback details from the local Amazon Music desktop app.</p>
-      <div class="wiki-note"><strong>Compatibility:</strong> Enhanced metadata is currently built and tested for the Microsoft Store version of Amazon Music. The website/desktop installer version may reject the metadata launch flag and show a <code>--remote-debugging-port</code> error. If that happens, install the Microsoft Store version or use fallback mode.</div>
-      <section class="wiki-section"><h2>What it does</h2><p>Improves title, artist, album, artwork, pause state, and timer accuracy by attaching to Amazon Music through a local metadata interface.</p></section>
-      <section class="wiki-section"><h2>When to use it</h2><p>Use it by default if you want the most reliable song identification and less dependence on Windows fallback metadata.</p></section>
-      <section class="wiki-section"><h2>How to enable or disable it</h2><p>Open Settings and toggle Enhanced Amazon metadata. New installs explain the feature before enabling it.</p></section>
-      <section class="wiki-section"><h2>Repair behavior</h2><p>If Amazon Music is already open without metadata access, the app can repair the session when automatic repair is enabled. This is meant to keep metadata reliable without manual steps.</p></section>
-      <section class="wiki-section"><h2>Privacy and security notes</h2><p>The debug port is selected randomly from a high local port range for each session, kept in memory, and the app only accepts Amazon Music targets on <code>music.amazon.*</code>.</p></section>
+      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Enhanced Metadata</h1>
+      <p class="wiki-lede">Enhanced metadata reads playback directly from the local Amazon Music app for more accurate titles, artwork, pause state and timing.</p>
+      <section class="wiki-section">
+        <h2>Compatibility</h2>
+        <p>Use the Microsoft Store version of Amazon Music for enhanced metadata. The version from Amazon’s website may reject <code>--remote-debugging-port</code>. Turn off <strong>Enhanced Amazon metadata</strong> to use Windows media controls (SMTC). <a href="../../../compatibility/">Compatibility guide</a></p>
+      </section>
+      <section class="wiki-section">
+        <h2>Enable enhanced metadata</h2>
+        <p>Close Amazon Music. In Settings → Amazon Metadata, enable <strong>Enhanced Amazon metadata</strong>, save and choose <strong>Launch Amazon Music</strong>. Play a track and check Diagnostics.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Reconnect automatically</h2>
+        <p>This option retries a known connection. RPC leaves an already running player open. If you started Amazon Music normally, close it yourself and use the launch action above.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Local access</h2>
+        <p>RPC checks the process listening on the local port and the Amazon Music page before reading metadata. A saved port is only a hint. Other local processes could access this interface while it is open. Turn off enhanced metadata and reopen Amazon Music normally to close it.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

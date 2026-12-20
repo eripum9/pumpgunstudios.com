@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Startup and Settings - Amazon Music RPC Wiki</title>
-  <link rel="canonical" href="https://pumpgunstudios.com/Amazon-Music-Discord-RPC/wiki/features/startup-settings/" /><meta name="description" content="Tray behavior, startup option, WebView settings, and saved window sizing in Amazon Music RPC." />  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+  <link rel="canonical" href="https://pumpgunstudios.com/Amazon-Music-Discord-RPC/wiki/features/startup-settings/" /><meta name="description" content="Configure the tray, startup and native settings in Amazon Music RPC v6 for Windows." />  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/docs.css" />
@@ -16,12 +16,24 @@
     <details class="wiki-navigation" open><summary>Documentation</summary><nav class="wiki-sidebar" aria-label="Wiki navigation"><a href="../../">Wiki Home</a><a href="../">Features</a><a class="active" aria-current="page" href="./">Startup &amp; Settings</a><a href="../diagnostics-logs/">Diagnostics</a><a href="../../troubleshooting/">Troubleshooting</a></nav></details>
     <article>
       <a href="../" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Features</a>
-      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Startup, Tray, and Settings</h1><p class="wiki-lede">Amazon Music RPC is designed to stay out of the way while giving you a proper settings surface when you need it.</p>
-      <section class="wiki-section"><h2>Tray behavior</h2><p>The app runs in the system tray. Use the tray menu to open Settings, Diagnostics, repair metadata, report issues, or quit.</p></section>
-      <section class="wiki-section"><h2>Startup option</h2><p>Enable start on Windows startup if you want Discord presence ready whenever you log in.</p></section>
-      <section class="wiki-section"><h2>Settings UI</h2><p>Settings use a WebView2-style window with dark styling, grouped controls, and automatic saving for supported controls.</p></section>
-      <section class="wiki-section"><h2>Saved window sizes</h2><p>Settings and diagnostics windows remember resized dimensions so they reopen at the size you chose.</p></section>
-      <section class="wiki-section"><h2>What to check</h2><p>If Settings does not open, make sure Microsoft Edge WebView2 runtime is installed and check Diagnostics logs if available.</p></section>
+      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Startup, Tray, and Settings</h1>
+      <p class="wiki-lede">Windows v6 runs in the system tray. Open Settings from the Echo icon to change startup, presence and metadata options.</p>
+      <section class="wiki-section">
+        <h2>Startup &amp; Presence</h2>
+        <p>Choose <strong>Start on Windows startup</strong> for automatic launch and <strong>Start minimized</strong> to keep the window out of the way. <strong>Animate Echo</strong> controls the logo animation.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Save your changes</h2>
+        <p>Choose <strong>Save</strong> to apply changes or <strong>Discard</strong> to undo pending edits. Settings remembers which sections you expanded even if you discard edits.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Tray shortcuts</h2>
+        <p>Switch to a private session, open Diagnostics or use <strong>Wrong Song</strong> to correct a match. <strong>Quit</strong> closes RPC. Opening Settings again reuses the running instance.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Backup &amp; Support</h2>
+        <p>Import settings reads public preferences only. To transfer saved accounts from an installed v5 profile, use the <a href="../../getting-started/#migration">v6 installer</a>.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

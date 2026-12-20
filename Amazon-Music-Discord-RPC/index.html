@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Amazon Music Discord Rich Presence for Windows</title>
-  <meta name="description" content="Spotify-style Discord Rich Presence for Amazon Music on Windows. Show your current Amazon Music song, artist, album art, pause state, and live timer on Discord." />
+  <title>Amazon Music RPC v6 – Discord Rich Presence for Windows</title>
+  <meta name="description" content="Show Amazon Music on Discord with Amazon Music RPC v6 for Windows. Set up live progress, album art, Last.fm and ListenBrainz or migrate from v5." />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/projects.css" />
   <link rel="canonical" href="https://pumpgunstudios.com/Amazon-Music-Discord-RPC/" />
@@ -19,193 +19,103 @@
   <header class="site-topbar"><div class="topbar-inner"><a class="brand" href="/" aria-label="PumpgunStudios home"><img class="topbar-logo" src="/assets/images/studio-icon.svg" width="38" height="38" alt="" /><span>PumpgunStudios</span></a><nav class="topbar-nav" aria-label="Main navigation"><a href="/">Projects</a><a href="/aboutme/">About Me</a><a class="language-switch" href="/de/Amazon-Music-Discord-RPC/" lang="de" hreflang="de" aria-label="Diese Seite auf Deutsch">DE</a></nav></div></header>
 
   <main class="product-page" id="main" tabindex="-1">
-    <section class="compat-alert-band">
-      <div class="compat-alert">
-        <div>
-          <strong>Enhanced metadata requires the Microsoft Store version of Amazon Music.</strong>
-          <span>The website/desktop installer version may reject the metadata launch flag and show a <code>--remote-debugging-port</code> error.</span>
-        </div>
-        <a href="compatibility/">Read compatibility notice</a>
-      </div>
-    </section>
-
     <section class="product-hero">
       <div class="hero-inner">
-        <a href="/" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          Back to Projects
-        </a>
-        <div class="eyebrow">Amazon Music RPC for Windows</div>
-        <h1>Show your Amazon Music songs on Discord</h1>
-        <p class="hero-copy">A lightweight Windows app that gives Amazon Music the Spotify-style Discord status it never had.</p>
+        <div class="rpc-brand">
+          <img src="/Amazon-Music-Discord-RPC/images/echo.svg" width="56" height="56" alt="" />
+          <div><div class="eyebrow">Windows / v6.0.0</div><h1>Amazon Music RPC</h1></div>
+        </div>
+        <p class="hero-copy">Show what you’re playing on Amazon Music in your Discord profile. Friends see the track, artist, cover art and a live timer that stops when you pause.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
-          <a class="btn" href="https://github.com/eripum9/Amazon-Music-Discord-RPC" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn primary" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest">Download for Windows</a>
           <a class="btn" href="wiki/">Documentation</a>
+          <a class="btn" href="https://github.com/eripum9/Amazon-Music-Discord-RPC">GitHub</a>
         </div>
-        <div class="trust-row" aria-label="Highlights">
-          <div class="trust-pill">Song, artist, and album art</div>
-          <div class="trust-pill">Live timer and pause state</div>
-          <div class="trust-pill">Store app recommended</div>
-          <div class="trust-pill">Last.fm and ListenBrainz</div>
-          <div class="trust-pill">Privacy mode and filters</div>
-          <div class="trust-pill">No Python needed</div>
-        </div>
+        <p class="rpc-platforms">Windows 10 / 11 (x64) · <a href="wiki/getting-started/#macos">macOS beta</a> has no official installer</p>
       </div>
-      <figure class="project-hero-media"><img src="images/example1.png" width="436" height="148" alt="Discord Rich Presence showing a track, artwork and playback timer" /><figcaption>Amazon Music → Discord Rich Presence</figcaption></figure>
+      <figure class="project-hero-media">
+        <a href="/Amazon-Music-Discord-RPC/images/v6-discord.png"><img src="/Amazon-Music-Discord-RPC/images/v6-discord.png" width="439" height="158" alt="Discord showing Judge Judy by Tyler, The Creator with cover art and paused playback" /></a>
+        <figcaption>Discord Rich Presence · Paused</figcaption>
+      </figure>
     </section>
+
+    <aside class="compat-alert-band">
+      <div class="compat-alert">
+        <div>
+          <strong>Use Amazon Music from the Microsoft Store for enhanced metadata.</strong>
+          <span>The installer from Amazon’s website may reject <code>--remote-debugging-port</code>. Turn off <strong>Enhanced Amazon metadata</strong> to use Windows media controls instead.</span>
+        </div>
+        <a href="compatibility/">Compatibility guide</a>
+      </div>
+    </aside>
 
     <section class="section-band" id="demo">
       <div class="section-inner">
-        <div class="section-kicker">Preview</div>
-        <h2 class="section-heading">See what shows up on Discord</h2>
-        <p class="section-copy">Amazon Music RPC updates your Discord profile with the track, artist, album artwork, and playback timing from the Amazon Music desktop app.</p>
-        <div class="media-grid">
-          <div class="media-frame">
-            <img src="images/example1.png" alt="Discord Rich Presence preview showing Amazon Music track information" width="436" height="148" loading="lazy" decoding="async" />
-          </div>
-          <div class="stack">
-            <div class="media-frame">
-              <img src="images/example2.png" alt="Amazon Music RPC settings window" width="447" height="803" loading="lazy" decoding="async" />
-            </div>
-            <div class="feature-card">
-              <h3>Built for daily use</h3>
-              <p>Run it in the tray, let it update Discord automatically, and tune privacy or scrobbling from Settings when needed.</p>
-            </div>
-          </div>
+        <div class="section-kicker">Windows app</div>
+        <h2 class="section-heading">From first launch to the system tray</h2>
+        <p class="section-copy" id="why">Open Discord on your desktop and run the setup wizard. Once you start a song in Amazon Music, you can leave RPC in the tray.</p>
+        <p class="section-copy"><strong>Moving from v5?</strong> Quit v5 and leave it installed. In the v6 installer, select <strong>Copy v5 settings and scrobbling accounts to v6</strong>. <a href="wiki/getting-started/#migration">Upgrade instructions</a></p>
+        <div class="rpc-screens">
+          <figure>
+            <a href="/Amazon-Music-Discord-RPC/images/v6-setup.jpg"><img src="/Amazon-Music-Discord-RPC/images/v6-setup.jpg" width="492" height="652" alt="First step of the Amazon Music RPC setup wizard" loading="lazy" decoding="async" /></a>
+            <figcaption><strong>Setup</strong> Choose how RPC reads your music.</figcaption>
+          </figure>
+          <figure>
+            <a href="/Amazon-Music-Discord-RPC/images/v6-settings.jpg"><img src="/Amazon-Music-Discord-RPC/images/v6-settings.jpg" width="462" height="832" alt="Settings for startup, Discord presence and Amazon metadata" loading="lazy" decoding="async" /></a>
+            <figcaption><strong>Settings</strong> Decide what stays visible when you pause.</figcaption>
+          </figure>
+          <figure>
+            <a href="/Amazon-Music-Discord-RPC/images/v6-tray.jpg"><img src="/Amazon-Music-Discord-RPC/images/v6-tray.jpg" width="336" height="464" alt="Tray menu with monitoring stopped and no current track" loading="lazy" decoding="async" /></a>
+            <figcaption><strong>Tray</strong> Start RPC or switch to a private session.</figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="section-band alt" id="why">
-      <div class="section-inner">
-        <div class="section-kicker">Why use it?</div>
-        <h2 class="section-heading">Amazon Music does not get Spotify-style Discord status by itself</h2>
-        <p class="section-copy">This fills that gap for Windows users. It reads what the Amazon Music desktop app is playing and sends a polished Rich Presence payload to Discord.</p>
+        <div class="link-list">
+          <a href="wiki/getting-started/#windows">Verify and install on Windows</a>
+          <a href="wiki/features/startup-settings/">Tray and startup settings</a>
+        </div>
       </div>
     </section>
 
     <section class="section-band" id="what-it-shows">
       <div class="section-inner">
-        <div class="section-kicker">What it shows</div>
-        <h2 class="section-heading">Everything people expect from a music presence</h2>
+        <div class="section-kicker">Listening</div>
+        <h2 class="section-heading">What your friends see</h2>
         <div class="feature-grid">
           <div class="feature-card">
-            <h3>Now playing</h3>
-            <p>Show the current title, artist, album, album art, and progress timer on your Discord profile.</p>
+            <h3><a href="wiki/features/discord-presence/">Discord Rich Presence</a></h3>
+            <p>Choose the artist, album, track or Amazon Music as your status. Add a listen button that opens Amazon Music or Deezer.</p>
+          </div>
+          <div class="feature-card" id="safety">
+            <h3><a href="wiki/features/privacy-controls/">Private session</a></h3>
+            <p>Hide your status from the tray, or filter specific tracks by title, artist or album. You can pause scrobbling while private.</p>
           </div>
           <div class="feature-card">
-            <h3>Pause state</h3>
-            <p>Keep your presence visible while paused with a frozen progress bar and clear paused state.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Amazon links</h3>
-            <p>Add a listen button that points to Amazon Music by default, with Deezer available as an option.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Scrobbling</h3>
-            <p>Connect Last.fm or ListenBrainz to scrobble tracks while Amazon Music plays.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Privacy controls</h3>
-            <p>Use private session or keyword filters to hide tracks you do not want to share.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Diagnostics</h3>
-            <p>Check RPC, Discord, metadata, logs, and self-tests from a dedicated diagnostics window.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-band alt" id="how-it-works">
-      <div class="section-inner">
-        <div class="section-kicker">How it works</div>
-        <h2 class="section-heading">Local metadata first, Windows fallback when needed</h2>
-        <p class="section-copy">Enhanced metadata reads the local Amazon Music desktop app for richer title, artist, album, artwork, playback state, and timing data. If enhanced metadata is unavailable, the app falls back to Windows media metadata and optional Amazon Music notification enrichment.</p>
-        <div class="feature-card">
-          <h3>Enhanced metadata compatibility</h3>
-          <p>Enhanced metadata is currently built and tested for the Microsoft Store version of Amazon Music. The website/desktop installer version may reject the metadata launch flag and show a <code>--remote-debugging-port</code> error. If that happens, install Amazon Music from the Microsoft Store or use fallback mode.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-band" id="safety">
-      <div class="section-inner">
-        <div class="section-kicker">Is it safe?</div>
-        <h2 class="section-heading">The privacy-sensitive parts are visible and optional</h2>
-        <div class="safety-grid">
-          <div class="safety-card">
-            <h3>Enhanced metadata is optional</h3>
-            <p>New installs ask before enabling enhanced Amazon Music metadata. Fallback-only mode is available in Settings.</p>
-          </div>
-          <div class="safety-card">
-            <h3>Local-first design</h3>
-            <p>Amazon Music metadata and notification fallback are read locally. Discord only receives the Rich Presence data needed to show your status.</p>
-          </div>
-          <div class="safety-card">
-            <h3>Token handling</h3>
-            <p>Last.fm and ListenBrainz tokens stay local in Windows Credential Manager, diagnostics redact known token values, and Settings includes a clear-token action.</p>
-          </div>
-          <div class="safety-card">
-            <h3>Release verification</h3>
-            <p>Official installers come from a reviewed GitHub Actions draft and include a detached SHA256 file that the updater requires before automatic installation.</p>
-          </div>
-          <div class="safety-card">
-            <h3>Network controls</h3>
-            <p>Automatic update checks, Deezer lookup, and iTunes artwork fallback can be controlled separately, with recent redacted request status shown in Diagnostics.</p>
+            <h3><a href="wiki/features/scrobbling/">Last.fm &amp; ListenBrainz</a></h3>
+            <p>Connect either service to keep a listening history. Windows protects saved credentials separately from your settings.</p>
           </div>
         </div>
         <div class="link-list">
-          <a class="text-link" href="wiki/security/">Security policy</a>
-          <a class="text-link" href="wiki/privacy/">Privacy details</a>
-          <a class="text-link" href="wiki/">Read the Wiki</a>
+          <a href="wiki/privacy/">Privacy</a>
+          <a href="wiki/security/">Security</a>
         </div>
       </div>
     </section>
 
-    <section class="section-band alt" id="troubleshooting">
+    <section class="section-band" id="how-it-works">
       <div class="section-inner">
         <div class="section-kicker">Troubleshooting</div>
-        <h2 class="section-heading">If Discord does not update, start here</h2>
-        <div class="trouble-grid">
-          <div class="trouble-card">
-            <h3>Check the basics</h3>
-            <p>Make sure Discord desktop, Amazon Music, and Amazon Music RPC are running. Open Diagnostics from the tray for live status.</p>
-          </div>
-          <div class="trouble-card">
-            <h3>Metadata fallback</h3>
-            <p>If enhanced metadata is off or unavailable, Windows media metadata still works. Notification fallback can improve the fallback path.</p>
-          </div>
-          <div class="trouble-card">
-            <h3>Metadata launch error</h3>
-            <p>If Amazon Music says <code>--remote-debugging-port</code> is unavailable, you are probably using the website/desktop installer version. Install the Microsoft Store version for enhanced metadata, or keep enhanced metadata off.</p>
-          </div>
-          <div class="trouble-card">
-            <h3>Notification setup</h3>
-            <p>Amazon Music notifications must be enabled, and Amazon Music usually needs to be minimized for notification fallback to help.</p>
-          </div>
-          <div class="trouble-card">
-            <h3>Scrobbling</h3>
-            <p>Reconnect Last.fm or validate a fresh ListenBrainz token if scrobbling stops. Private session can pause scrobbling.</p>
-          </div>
-        </div>
+        <h2 class="section-heading" id="troubleshooting">No song on Discord?</h2>
+        <p class="section-copy">Open <strong>Diagnostics</strong> from the tray. If monitoring is stopped as shown here, choose <strong>Start RPC</strong> in the tray. Play a song and check the Discord connection and metadata source.</p>
+        <figure class="rpc-diagnostics">
+          <a href="/Amazon-Music-Discord-RPC/images/v6-diagnostics.jpg"><img src="/Amazon-Music-Discord-RPC/images/v6-diagnostics.jpg" width="942" height="732" alt="Idle Diagnostics window with monitoring stopped and no track detected" loading="lazy" decoding="async" /></a>
+          <figcaption>Diagnostics · Monitoring stopped</figcaption>
+        </figure>
+        <p class="section-copy">For enhanced metadata, close Amazon Music and reopen it with <strong>Launch Amazon Music</strong> under Settings → Amazon Metadata. If that connection is unavailable, RPC reads Windows media controls. Optional notification access can fill in missing artist and album details.</p>
         <div class="link-list">
-          <a class="text-link" href="wiki/notification-setup/">Notification setup guide</a>
-          <a class="text-link" href="wiki/troubleshooting/">Full troubleshooting guide</a>
-          <a class="text-link" href="wiki/">Read the Wiki</a>
-          <a class="text-link" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/issues" target="_blank" rel="noopener">Report an issue</a>
+          <a href="wiki/notification-setup/">Notification setup</a>
+          <a href="wiki/troubleshooting/">Troubleshooting guide</a>
+          <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/issues">Report an issue</a>
         </div>
-      </div>
-    </section>
-
-    <section class="final-cta">
-      <h2>Give Amazon Music a proper Discord status</h2>
-      <p>Open source, Windows installer, privacy controls, scrobbling, and the metadata people expect from a music presence.</p>
-      <div class="hero-actions" >
-        <a class="btn primary" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
-        <a class="btn" href="https://github.com/eripum9/Amazon-Music-Discord-RPC" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn" href="wiki/">Read the Wiki</a>
       </div>
     </section>
   </main>

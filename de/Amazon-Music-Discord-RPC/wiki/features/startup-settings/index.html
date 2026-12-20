@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Autostart und Einstellungen – Amazon Music RPC Wiki</title>
-  <link rel="canonical" href="https://pumpgunstudios.com/de/Amazon-Music-Discord-RPC/wiki/features/startup-settings/" /><meta name="description" content="Tray-Verhalten, Autostart, WebView-Einstellungen und gespeicherte Fenstergrößen in Amazon Music RPC." />  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+  <link rel="canonical" href="https://pumpgunstudios.com/de/Amazon-Music-Discord-RPC/wiki/features/startup-settings/" /><meta name="description" content="Infobereich, Autostart und native Einstellungen in Amazon Music RPC v6 für Windows konfigurieren." />  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/docs.css" />
@@ -16,12 +16,24 @@
     <details class="wiki-navigation" open><summary>Dokumentation</summary><nav class="wiki-sidebar" aria-label="Wiki-Navigation"><a href="/de/Amazon-Music-Discord-RPC/wiki/">Wiki-Startseite</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/">Funktionen</a><a class="active" aria-current="page" href="/de/Amazon-Music-Discord-RPC/wiki/features/startup-settings/">Autostart und Einstellungen</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/diagnostics-logs/">Diagnose</a><a href="/de/Amazon-Music-Discord-RPC/wiki/troubleshooting/">Fehlerbehebung</a></nav></details>
     <article>
       <a href="/de/Amazon-Music-Discord-RPC/wiki/features/" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Zurück zu den Funktionen</a>
-      <div class="wiki-kicker">Funktion</div><h1 class="wiki-title">Autostart, Tray und Einstellungen</h1><p class="wiki-lede">Amazon Music RPC soll unauffällig laufen und bei Bedarf übersichtliche Einstellungen bieten.</p>
-      <section class="wiki-section"><h2>Tray-Verhalten</h2><p>Die App läuft im Infobereich der Taskleiste. Über das Tray-Menü kannst du Settings und Diagnose öffnen, Metadaten reparieren, Probleme melden oder die App beenden.</p></section>
-      <section class="wiki-section"><h2>Autostart</h2><p>Aktiviere den Windows-Autostart, wenn der Discord-Status nach jeder Anmeldung bereitstehen soll.</p></section>
-      <section class="wiki-section"><h2>Einstellungsfenster</h2><p>Settings verwenden ein WebView2-Fenster mit dunkler Darstellung, gruppierten Steuerelementen und automatischer Speicherung der unterstützten Einstellungen.</p></section>
-      <section class="wiki-section"><h2>Gespeicherte Fenstergrößen</h2><p>Die Fenster für Settings und Diagnose merken sich die angepasste Größe und öffnen sich wieder mit den gewählten Abmessungen.</p></section>
-      <section class="wiki-section"><h2>Was du prüfen solltest</h2><p>Wenn sich Settings nicht öffnen lässt, prüfe, ob die Microsoft Edge WebView2 Runtime installiert ist, und sieh, falls verfügbar, in den Diagnoseprotokollen nach.</p></section>
+      <div class="wiki-kicker">Funktion</div><h1 class="wiki-title">Autostart, Tray und Einstellungen</h1>
+      <p class="wiki-lede">Unter Windows läuft v6 im Infobereich. Öffne über das Echo-Symbol die Settings für Autostart, Discord-Status und Metadaten.</p>
+      <section class="wiki-section">
+        <h2>Startup &amp; Presence</h2>
+        <p>Mit <strong>Start on Windows startup</strong> startet RPC bei der Anmeldung. <strong>Start minimized</strong> hält das Fenster im Hintergrund. <strong>Animate Echo</strong> steuert die Logoanimation.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Änderungen speichern</h2>
+        <p>Mit <strong>Save</strong> übernimmst du Änderungen. <strong>Discard</strong> verwirft offene Änderungen. Welche Bereiche aufgeklappt sind, merkt sich die App in beiden Fällen.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Aktionen im Infobereich</h2>
+        <p>Starte eine private Sitzung, öffne Diagnostics oder korrigiere mit <strong>Wrong Song</strong> eine falsche Zuordnung. <strong>Quit</strong> beendet RPC. Beim erneuten Öffnen der Einstellungen wird die laufende Instanz verwendet.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Backup &amp; Support</h2>
+        <p>Import settings liest nur Einstellungen ohne Zugangsdaten ein. Verwende für gespeicherte Konten aus einer installierten v5-Version den <a href="../../getting-started/#migration">v6-Installer</a>.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

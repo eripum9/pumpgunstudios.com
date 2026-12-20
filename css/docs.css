@@ -240,6 +240,7 @@
   overscroll-behavior-inline: contain;
 }
 .docs-page .wiki-code-block code { color: inherit; font-size: inherit; }
+.docs-page .wiki-code-block.shell-commands { white-space: pre-wrap; margin-bottom: 16px; }
 .docs-page .wiki-command-list { display: grid; gap: 0; margin-bottom: 24px; border-top: 1px solid var(--border); }
 .docs-page .wiki-command { display: grid; grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr); gap: 18px; padding: 15px 0; border-top: 0; border-bottom: 1px solid var(--border); }
 .docs-page .wiki-command > code { color: var(--accent); }

@@ -23,12 +23,49 @@
       <a href="../" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Wiki</a>
       <div class="wiki-kicker">Setup</div>
       <h1 class="wiki-title">Getting Started</h1>
-      <p class="wiki-lede">Amazon Music RPC gives Amazon Music on Windows a Spotify-style Discord Rich Presence. The normal installer is the recommended setup path.</p>
-      <section class="wiki-section"><h2>1. Install the app</h2><p>Download <code>AmazonMusicRPC_Setup.exe</code> from the latest GitHub release, run it, and choose whether you want shortcuts or startup behavior.</p><p><a class="wiki-muted-link" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest" target="_blank" rel="noopener">Download the latest release</a></p></section>
-      <section class="wiki-section"><h2>2. Open the required apps</h2><ul><li>Start the Discord desktop app.</li><li>Start Amazon Music for Windows. The Microsoft Store version is recommended for enhanced metadata.</li><li>Start Amazon Music RPC from the desktop shortcut, Start menu, or tray.</li></ul></section>
-      <section class="wiki-section"><h2>3. Choose enhanced metadata</h2><p>New installs ask whether to enable enhanced Amazon Music metadata. It is recommended because it gives the best track names, album art, pause state, and timer accuracy.</p><p>Enhanced metadata is currently built and tested for the Microsoft Store version of Amazon Music. If the website/desktop installer version shows a <code>--remote-debugging-port</code> error, install the Microsoft Store version or use fallback mode.</p></section>
-      <section class="wiki-section"><h2>4. Play a song</h2><p>Start playback in Amazon Music and check your Discord profile. You should see the song title, artist, album artwork, and live timer.</p></section>
-      <section class="wiki-section"><h2>5. Tune optional features</h2><p>Open Settings from the tray to enable Last.fm, ListenBrainz, private session, keyword filters, startup behavior, notification fallback, or a custom Discord application ID.</p></section>
+      <p class="wiki-lede">For Windows v6, use Windows 10 or 11 (x64), the Discord desktop app and Amazon Music for Windows. If you have v5, <a href="#migration">read the upgrade steps</a> before uninstalling anything.</p>
+      <section class="wiki-section" id="windows">
+        <h2>Verify the Windows download</h2>
+        <p>Download <code>AmazonMusicRPC_Setup.exe</code> and <code>AmazonMusicRPC_Setup.exe.sha256</code> from the same <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest">GitHub release</a>. Check the version on the release page. In the download folder, run this in PowerShell.</p>
+        <pre class="wiki-code-block shell-commands"><code>Get-FileHash .\AmazonMusicRPC_Setup.exe -Algorithm SHA256</code></pre>
+        <p>Compare the entire hash with the value in the checksum file. If it is missing or differs, stop. A matching checksum confirms file integrity but does not replace a code signature.</p>
+      </section>
+      <section class="wiki-section" id="migration">
+        <h2>Upgrade from v5</h2>
+        <p>Save your changes and quit both tray apps. Run the v6 installer under the same Windows account. <strong>Do not uninstall v5 first.</strong> Its uninstaller deletes the profile, credentials and Amazify integration.</p>
+        <p>Select <strong>Copy v5 settings and scrobbling accounts to v6</strong>. Setup looks for the installed profile at <code>%APPDATA%\AmazonMusicRPC\config.json</code>. The option starts checked on a fresh install and unchecked if v6 already has a profile. Skipping the first migration leaves v5 installed.</p>
+        <p>Copying replaces existing v6 settings and accounts but keeps the Echo animation preference and category layout. Setup saves the previous v6 profile at <code>%APPDATA%\dev.eripum9.amazonmusicrpc.v6.before-v5</code>.</p>
+        <p>Setup verifies copied credentials locally. Only after a successful transfer does it remove a verified per-user v5 installation, including its shortcuts and registration. It keeps the v5 profile, accounts and Amazify plugin. If interrupted, rerun setup.</p>
+        <p>Check Settings → Scrobbling and Diagnostics. Reconnect any missing accounts. Local verification does not test your login with the service. Run only one client at a time.</p>
+      </section>
+      <section class="wiki-section" id="setup">
+        <h2>First launch</h2>
+        <p>Run the verified installer, open Discord and start Amazon Music RPC. Choose a metadata source in the setup wizard.</p>
+        <ul>
+          <li><strong>Enhanced metadata</strong> works with the Microsoft Store version of Amazon Music. Close Amazon Music. In Settings → Amazon Metadata, enable <strong>Enhanced Amazon metadata</strong>, save and choose <strong>Launch Amazon Music</strong>.</li>
+          <li><strong>Windows fallback</strong> uses Windows media controls (SMTC). If the version from Amazon’s website rejects <code>--remote-debugging-port</code>, turn off <strong>Enhanced Amazon metadata</strong>, save and open Amazon Music normally. <a href="../notification-setup/">Notification fallback</a> can add missing artist and album details.</li>
+        </ul>
+        <p>Play a song and check your Discord profile. If it stays blank, <a href="../troubleshooting/">check the tray and Diagnostics</a>.</p>
+      </section>
+      <section class="wiki-section" id="v6">
+        <h2>Build Windows v6 from source</h2>
+        <p>The native Rust/Slint app uses rustup, Visual Studio C++ tools and a Windows SDK. For packaging, put NSIS 3 (<code>makensis.exe</code>) on PATH. From the <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/tree/788c1f7a67c84da87b81a0fc369ff74225b93d7e">v6 repository root</a>, run the tests and packaging script.</p>
+        <pre class="wiki-code-block shell-commands"><code>cargo test --workspace --locked
+.\tools\build-native.ps1</code></pre>
+        <p>Find the unsigned installer and checksum in <code>target/release/bundle/nsis/</code>. <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/blob/788c1f7a67c84da87b81a0fc369ff74225b93d7e/docs/native-windows.md">Native build guide</a></p>
+      </section>
+      <section class="wiki-section" id="python-v5">
+        <h2>Build Python v5 independently</h2>
+        <p>The legacy/LTS version uses a Python 3.12 environment on Windows. Run these commands from the same repository root. Packaging requires Inno Setup 6. You can build v5 without Rust or Node.js.</p>
+        <pre class="wiki-code-block shell-commands"><code>python -m pip install -r legacy\v5\Windows\requirements-build.txt
+.\legacy\v5\Windows\build.bat</code></pre>
+        <p><a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/blob/788c1f7a67c84da87b81a0fc369ff74225b93d7e/legacy/v5/README.md">Python v5 build guide</a></p>
+      </section>
+      <section class="wiki-section" id="macos">
+        <h2>macOS beta</h2>
+        <p>There is no official macOS installer. For a local build, use Python 3.12 and the Xcode command line tools. The build targets macOS 12 or later. Live Discord and scrobbling still need end-to-end testing.</p>
+        <p>Install the official app at <code>/Applications/Amazon Music.app</code>. The beta can use macOS Now Playing when enhanced metadata is unavailable. It checks that Amazon Music owns the session. <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/blob/788c1f7a67c84da87b81a0fc369ff74225b93d7e/docs/macos-beta.md">macOS build guide</a></p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

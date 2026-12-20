@@ -23,12 +23,49 @@
       <a href="/de/Amazon-Music-Discord-RPC/wiki/" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Zurück zum Wiki</a>
       <div class="wiki-kicker">Einrichtung</div>
       <h1 class="wiki-title">Erste Schritte</h1>
-      <p class="wiki-lede">Amazon Music RPC zeigt die Wiedergabe von Amazon Music unter Windows als Discord Rich Presence im Stil von Spotify an. Für die Einrichtung wird der normale Installer empfohlen.</p>
-      <section class="wiki-section"><h2>1. App installieren</h2><p>Lade <code>AmazonMusicRPC_Setup.exe</code> aus dem neuesten GitHub-Release herunter, führe die Datei aus und wähle aus, ob du Verknüpfungen oder einen automatischen Start möchtest.</p><p><a class="wiki-muted-link" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest" target="_blank" rel="noopener">Neuestes Release herunterladen</a></p></section>
-      <section class="wiki-section"><h2>2. Benötigte Apps öffnen</h2><ul><li>Starte die Discord-Desktop-App.</li><li>Starte Amazon Music für Windows. Für erweiterte Metadaten wird die Version aus dem Microsoft Store empfohlen.</li><li>Starte Amazon Music RPC über die Desktop-Verknüpfung, das Startmenü oder den Infobereich.</li></ul></section>
-      <section class="wiki-section"><h2>3. Erweiterte Metadaten auswählen</h2><p>Bei einer neuen Installation wirst du gefragt, ob du erweiterte Amazon-Music-Metadaten aktivieren möchtest. Das wird empfohlen, da Titel, Albumcover, Pausenstatus und Zeitangabe damit am genauesten sind.</p><p>Erweiterte Metadaten werden derzeit für die Amazon-Music-Version aus dem Microsoft Store entwickelt und getestet. Wenn bei der Version von der Website oder dem Desktop-Installer ein Fehler mit <code>--remote-debugging-port</code> erscheint, installiere die Version aus dem Microsoft Store oder verwende den Fallback-Modus.</p></section>
-      <section class="wiki-section"><h2>4. Song abspielen</h2><p>Starte die Wiedergabe in Amazon Music und prüfe dein Discord-Profil. Dort sollten Songtitel, Interpret, Albumcover und ein laufender Timer erscheinen.</p></section>
-      <section class="wiki-section"><h2>5. Optionale Funktionen einstellen</h2><p>Öffne Settings im Infobereich, um Last.fm, ListenBrainz, die private Sitzung, Stichwortfilter, den automatischen Start, den Benachrichtigungs-Fallback oder eine eigene Discord-Anwendungs-ID einzurichten.</p></section>
+      <p class="wiki-lede">Für v6 brauchst du Windows 10 oder 11 (x64), Discord für den Desktop und Amazon Music für Windows. Falls du v5 nutzt, lies vor der Deinstallation die <a href="#migration">Anleitung zum Wechsel</a>.</p>
+      <section class="wiki-section" id="windows">
+        <h2>Windows-Download prüfen</h2>
+        <p>Lade <code>AmazonMusicRPC_Setup.exe</code> und <code>AmazonMusicRPC_Setup.exe.sha256</code> aus demselben <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest">GitHub-Release</a> herunter. Prüfe dort die Versionsnummer. Öffne PowerShell im Downloadordner und führe diesen Befehl aus.</p>
+        <pre class="wiki-code-block shell-commands"><code>Get-FileHash .\AmazonMusicRPC_Setup.exe -Algorithm SHA256</code></pre>
+        <p>Vergleiche den vollständigen Hash mit der Prüfsummendatei. Fehlt der Wert oder weicht er ab, brich die Installation ab. Die Prüfsumme bestätigt die Integrität der Datei, ersetzt aber keine digitale Signatur.</p>
+      </section>
+      <section class="wiki-section" id="migration">
+        <h2>Von v5 wechseln</h2>
+        <p>Speichere deine Änderungen und beende beide Apps im Infobereich. Starte den v6-Installer mit demselben Windows-Konto. <strong>Deinstalliere v5 nicht vorab.</strong> Dabei würden Profil, Zugangsdaten und Amazify-Integration gelöscht.</p>
+        <p>Wähle <strong>Copy v5 settings and scrobbling accounts to v6</strong>. Der Installer sucht das installierte Profil unter <code>%APPDATA%\AmazonMusicRPC\config.json</code>. Bei einer Neuinstallation ist die Option vorausgewählt, bei einem vorhandenen v6-Profil nicht. Überspringst du die erste Übernahme, bleibt v5 installiert.</p>
+        <p>Die Übernahme ersetzt vorhandene v6-Einstellungen und Konten. Die Echo-Animation und die Anordnung der Kategorien bleiben erhalten. Die Sicherung des bisherigen v6-Profils findest du unter <code>%APPDATA%\dev.eripum9.amazonmusicrpc.v6.before-v5</code>.</p>
+        <p>Der Installer prüft die kopierten Zugangsdaten lokal. Erst nach erfolgreicher Übernahme entfernt er eine verifizierte v5-Installation des aktuellen Benutzers samt Verknüpfungen und Registrierung. Das v5-Profil, die Konten und das Amazify-Plugin bleiben erhalten. Starte den Installer nach einem Abbruch erneut.</p>
+        <p>Prüfe Settings → Scrobbling und Diagnostics. Verbinde fehlende Konten erneut. Die lokale Prüfung testet die Anmeldung beim Dienst nicht. Lass immer nur einen Client laufen.</p>
+      </section>
+      <section class="wiki-section" id="setup">
+        <h2>Erster Start</h2>
+        <p>Führe den geprüften Installer aus, öffne Discord und starte Amazon Music RPC. Wähle im Einrichtungsassistenten eine Metadatenquelle.</p>
+        <ul>
+          <li><strong>Erweiterte Metadaten</strong> funktionieren mit der Microsoft-Store-Version von Amazon Music. Schließe Amazon Music. Aktiviere unter Settings → Amazon Metadata die Option <strong>Enhanced Amazon metadata</strong>, speichere und wähle <strong>Launch Amazon Music</strong>.</li>
+          <li><strong>Windows-Fallback</strong> nutzt die Windows-Mediensteuerung (SMTC). Falls die Version von der Amazon-Website <code>--remote-debugging-port</code> ablehnt, deaktiviere <strong>Enhanced Amazon metadata</strong>, speichere und öffne Amazon Music normal. Der <a href="../notification-setup/">Benachrichtigungs-Fallback</a> kann fehlende Angaben zu Interpret und Album ergänzen.</li>
+        </ul>
+        <p>Spiele einen Titel ab und prüfe dein Discord-Profil. Bleibt es leer, <a href="../troubleshooting/">prüfe den Infobereich und die Diagnose</a>.</p>
+      </section>
+      <section class="wiki-section" id="v6">
+        <h2>Windows v6 selbst kompilieren</h2>
+        <p>Die native Rust-/Slint-App benötigt rustup, die C++-Tools für Visual Studio und ein Windows SDK. Für den Installer muss NSIS 3 (<code>makensis.exe</code>) im PATH liegen. Starte Tests und Build-Skript im <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/tree/788c1f7a67c84da87b81a0fc369ff74225b93d7e">v6-Projektverzeichnis</a>.</p>
+        <pre class="wiki-code-block shell-commands"><code>cargo test --workspace --locked
+.\tools\build-native.ps1</code></pre>
+        <p>Den unsignierten Installer und die Prüfsumme findest du unter <code>target/release/bundle/nsis/</code>. <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/blob/788c1f7a67c84da87b81a0fc369ff74225b93d7e/docs/native-windows.md">Build-Anleitung für Windows</a></p>
+      </section>
+      <section class="wiki-section" id="python-v5">
+        <h2>Python v5 separat erstellen</h2>
+        <p>Verwende für die Legacy-/LTS-Version eine Python-3.12-Umgebung unter Windows. Führe diese Befehle im selben Projektverzeichnis aus. Für den Installer brauchst du Inno Setup 6. Der Build funktioniert ohne Rust und Node.js.</p>
+        <pre class="wiki-code-block shell-commands"><code>python -m pip install -r legacy\v5\Windows\requirements-build.txt
+.\legacy\v5\Windows\build.bat</code></pre>
+        <p><a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/blob/788c1f7a67c84da87b81a0fc369ff74225b93d7e/legacy/v5/README.md">Build-Anleitung für Python v5</a></p>
+      </section>
+      <section class="wiki-section" id="macos">
+        <h2>macOS-Beta</h2>
+        <p>Es gibt keinen offiziellen macOS-Installer. Verwende für einen lokalen Build Python 3.12 und die Xcode-Kommandozeilentools. Zielsystem ist macOS 12 oder neuer. Discord und Scrobbling sind im Live-Betrieb noch nicht vollständig getestet.</p>
+        <p>Installiere die offizielle App unter <code>/Applications/Amazon Music.app</code>. Wenn erweiterte Metadaten fehlen, kann die Beta die macOS-Wiedergabeinformationen nutzen. Sie prüft, ob die Sitzung zu Amazon Music gehört. <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/blob/788c1f7a67c84da87b81a0fc369ff74225b93d7e/docs/macos-beta.md">Build-Anleitung für macOS</a></p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

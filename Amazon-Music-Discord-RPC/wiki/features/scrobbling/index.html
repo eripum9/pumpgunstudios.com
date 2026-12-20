@@ -16,12 +16,28 @@
     <details class="wiki-navigation" open><summary>Documentation</summary><nav class="wiki-sidebar" aria-label="Wiki navigation"><a href="../../">Wiki Home</a><a href="../">Features</a><a class="active" aria-current="page" href="./">Scrobbling</a><a href="../privacy-controls/">Privacy Controls</a><a href="../../troubleshooting/">Troubleshooting</a></nav></details>
     <article>
       <a href="../" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Features</a>
-      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Last.fm and ListenBrainz Scrobbling</h1><p class="wiki-lede">Scrobbling is optional. It sends listening history to Last.fm or ListenBrainz only when you enable it.</p>
-      <section class="wiki-section"><h2>What it does</h2><p>Sends now playing updates and eligible scrobbles to the selected service after enough of a track has played.</p></section>
-      <section class="wiki-section"><h2>How to configure it</h2><p>Open Settings. Authenticate Last.fm with the provided button, or paste and validate a ListenBrainz user token.</p></section>
-      <section class="wiki-section"><h2>Clear tokens</h2><p>Use Clear Scrobbling Tokens in Settings when you want to disconnect both services and start over.</p></section>
-      <section class="wiki-section"><h2>What to check</h2><ul><li>Reconnect Last.fm if it shows as not authenticated.</li><li>Paste a fresh ListenBrainz token if validation fails.</li><li>Private session can pause scrobbling while it is enabled.</li></ul></section>
-      <section class="wiki-section"><h2>Privacy notes</h2><p>Tokens are stored locally in app config. Diagnostics and log views redact known token values, but treat config files as private.</p></section>
+      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Last.fm and ListenBrainz Scrobbling</h1>
+      <p class="wiki-lede">Open Settings → Scrobbling to send now-playing updates and listening history to Last.fm or ListenBrainz. Both services are optional.</p>
+      <section class="wiki-section">
+        <h2>Last.fm</h2>
+        <p>Enable <strong>Last.fm scrobbling</strong>, select <strong>Authenticate</strong> and approve access in your browser. Return to RPC, select <strong>Complete authentication</strong> and save.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>ListenBrainz</h2>
+        <p>Enable <strong>ListenBrainz scrobbling</strong>. Use <strong>Get token</strong>, paste your user token, choose <strong>Validate token</strong> and save. Leave the field blank to keep an existing token.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Missing tracks</h2>
+        <p>Check your account in Settings and look for errors in Diagnostics. A track needs enough playback time to qualify. Private session and keyword rules can pause submissions.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Account storage</h2>
+        <p>Windows v6 protects credentials with per-user DPAPI. Choose <strong>Clear scrobbling tokens</strong> twice to disconnect both services.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Moving from v5</h2>
+        <p>Quit v5 and leave it installed. Follow the <a href="../../getting-started/#migration">migration instructions</a> to copy your settings and scrobbling accounts.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

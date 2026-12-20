@@ -21,15 +21,36 @@
     <details class="wiki-navigation" open><summary>Dokumentation</summary><nav class="wiki-sidebar" aria-label="Wiki-Navigation"><a href="/de/Amazon-Music-Discord-RPC/wiki/">Wiki-Startseite</a><a href="/de/Amazon-Music-Discord-RPC/wiki/getting-started/">Erste Schritte</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/">Funktionen</a><a class="active" aria-current="page" href="/de/Amazon-Music-Discord-RPC/wiki/troubleshooting/">Fehlerbehebung</a><a href="/de/Amazon-Music-Discord-RPC/wiki/notification-setup/">Benachrichtigungen einrichten</a><a href="/de/Amazon-Music-Discord-RPC/wiki/faq/">Fragen &amp; Antworten</a></nav></details>
     <article>
       <a href="/de/Amazon-Music-Discord-RPC/wiki/" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Zurück zum Wiki</a>
-      <div class="wiki-kicker">Hilfe</div><h1 class="wiki-title">Fehlerbehebung</h1><p class="wiki-lede">Hier findest du Hilfe, wenn Discord nicht aktualisiert wird, Metadaten falsch aussehen oder optionale Funktionen nicht mehr funktionieren.</p>
-      <section class="wiki-section"><h2>Discord-Status wird nicht angezeigt</h2><ul><li>Vergewissere dich, dass die Discord-Desktop-App läuft.</li><li>Vergewissere dich, dass Amazon Music RPC im Infobereich läuft.</li><li>Prüfe in Settings, ob die private Sitzung ausgeschaltet ist.</li><li>Prüfe die Stichwortfilter, wenn nur einige Titel ausgeblendet werden.</li><li>Öffne Diagnostics und prüfe die Karten für Discord und RPC.</li></ul></section>
-      <section class="wiki-section"><h2>Amazon-Music-Metadaten werden nicht übernommen</h2><ul><li>Vergewissere dich, dass Enhanced Amazon metadata aktiviert ist.</li><li>Verwende für erweiterte Metadaten die Amazon-Music-Version aus dem Microsoft Store.</li><li>Starte oder repariere Amazon Music bei Bedarf über den Infobereich der App.</li><li>Öffne Diagnostics und prüfe die Karte „Amazon Metadata“.</li><li>Wenn du erweiterte Metadaten deaktiviert hast, steht nur der Fallback zur Verfügung.</li></ul></section>
-      <section class="wiki-section"><h2><code>--remote-debugging-port</code> ist nicht verfügbar</h2><p>Das bedeutet meist, dass die Version von der Amazon-Music-Website oder dem Desktop-Installer statt der Version aus dem Microsoft Store gestartet wurde. Erweiterte Metadaten werden derzeit für die Version aus dem Microsoft Store entwickelt und getestet. Installiere Amazon Music aus dem Microsoft Store oder deaktiviere Enhanced Amazon metadata und verwende den Fallback-Modus.</p></section>
-      <section class="wiki-section"><h2>Fallback-Modus</h2><p>Wenn erweiterte Metadaten deaktiviert oder nicht verfügbar sind, verwendet die App Windows-Medienmetadaten. Der aktuelle Song wird damit möglicherweise weiterhin angezeigt, Cover, Album und Zeitangabe können jedoch unvollständig sein.</p></section>
-      <section class="wiki-section"><h2>Voraussetzungen für den Benachrichtigungs-Fallback</h2><ul><li>Aktiviere den Benachrichtigungs-Fallback in Settings.</li><li>Erlaube den Zugriff auf Windows-Benachrichtigungen, falls Windows danach fragt.</li><li>Aktiviere Benachrichtigungen in Amazon Music.</li><li>Minimiere Amazon Music, damit Benachrichtigungen erscheinen.</li></ul><p><a class="wiki-muted-link" href="/de/Amazon-Music-Discord-RPC/wiki/notification-setup/">Einrichtung der Benachrichtigungen öffnen</a></p></section>
-      <section class="wiki-section"><h2>Probleme mit Last.fm oder ListenBrainz</h2><ul><li>Authentifiziere Last.fm erneut über Settings, falls die Anmeldung nicht besteht.</li><li>Füge für ListenBrainz ein neues Benutzertoken ein und überprüfe es.</li><li>Verwende „Clear Scrobbling Tokens“, wenn du die Verbindung trennen und neu beginnen möchtest.</li><li>Die private Sitzung kann das Scrobbling pausieren.</li></ul></section>
-      <section class="wiki-section"><h2>Warnungen zu Updater oder Installer</h2><p>Windows SmartScreen kann warnen, weil der Installer nicht signiert ist. Überprüfe den Installer anhand der GitHub-Release-Seite und des SHA256-Hashes in den Release Notes.</p></section>
-      <section class="wiki-section"><h2>Problem melden</h2><p>Wenn du weiterhin Hilfe benötigst, erstelle ein Issue mit App-Version, Windows-Version, Metadatenquelle, Schritten zur Reproduktion und bereinigten Protokollen.</p><p><a class="wiki-muted-link" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/issues" target="_blank" rel="noopener">GitHub-Issues öffnen</a></p></section>
+      <div class="wiki-kicker">Hilfe</div><h1 class="wiki-title">Fehlerbehebung</h1>
+      <p class="wiki-lede">Öffne über das Echo-Symbol im Windows-Infobereich die Diagnostics, während ein Titel läuft. So siehst du, wo die Verbindung abbricht.</p>
+      <section class="wiki-section">
+        <h2>Discord-Status fehlt</h2>
+        <p>Öffne Discord auf dem Desktop und prüfe, ob du deine Aktivitäten teilst. Wähle bei gestoppter Erkennung <strong>Start RPC</strong>. Prüfe <strong>Private session</strong>, gesperrte Stichwörter und die Discord-Verbindung in Diagnostics.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Keine Verbindung für erweiterte Metadaten</h2>
+        <p>Schließe Amazon Music. Aktiviere unter Settings → Amazon Metadata die Option <strong>Enhanced Amazon metadata</strong>, speichere und wähle <strong>Launch Amazon Music</strong>. Die automatische Wiederverbindung versucht nur, eine bekannte Verbindung erneut aufzubauen.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Fehler beim Startparameter</h2>
+        <p>Verwende für erweiterte Metadaten die Microsoft-Store-Version von Amazon Music. Die Version von der Amazon-Website kann <code>--remote-debugging-port</code> ablehnen. Deaktiviere <strong>Enhanced Amazon metadata</strong>, um die Windows-Mediensteuerung (SMTC) zu nutzen. <a href="../../compatibility/">Kompatibilität prüfen</a></p>
+      </section>
+      <section class="wiki-section">
+        <h2>Interpret oder Album fehlt</h2>
+        <p>Die Windows-Mediensteuerung liefert teils weniger Details. Aktiviere <strong>Notification fallback</strong> unter Settings → Amazon Metadata. Erlaube bei Nachfrage den Benachrichtigungszugriff und <a href="../notification-setup/">aktiviere Titelbenachrichtigungen</a>. Minimiere Amazon Music und wechsle den Titel.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Last.fm &amp; ListenBrainz</h2>
+        <p>Prüfe deine Datenschutzregeln. <a href="../features/scrobbling/">Verbinde Last.fm erneut oder prüfe ein neues ListenBrainz-Token</a>. Auch bei übernommenen Konten kann eine erneute Anmeldung nötig sein.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Installationswarnung oder abgebrochenes Upgrade</h2>
+        <p>SmartScreen kann vor unsignierten Installern warnen. <a href="../getting-started/#windows">Prüfe Release und Prüfsumme</a>, bevor du fortfährst. Wenn die <a href="../getting-started/#migration">Übernahme aus v5</a> abbricht, starte den Installer mit demselben Windows-Konto erneut.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Problem melden</h2>
+        <p>Wähle vor dem Beenden in Diagnostics <strong>Export Report</strong>. Prüfe den Bericht auf private Daten. <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/issues">Melde das Problem auf GitHub</a> mit App- und Windows-Version, Metadatenquelle und Schritten zum Nachstellen.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

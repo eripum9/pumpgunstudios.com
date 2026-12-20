@@ -16,12 +16,24 @@
     <details class="wiki-navigation" open><summary>Dokumentation</summary><nav class="wiki-sidebar" aria-label="Wiki-Navigation"><a href="/de/Amazon-Music-Discord-RPC/wiki/">Wiki-Startseite</a><a href="/de/Amazon-Music-Discord-RPC/wiki/privacy/">Datenschutz</a><a class="active" aria-current="page" href="/de/Amazon-Music-Discord-RPC/wiki/security/">Sicherheit</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/enhanced-metadata/">Erweiterte Metadaten</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/updater-installer/">Updater</a></nav></details>
     <article>
       <a href="/de/Amazon-Music-Discord-RPC/wiki/" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Zurück zum Wiki</a>
-      <div class="wiki-kicker">Sicherheit</div><h1 class="wiki-title">Sicherheitsrichtlinie</h1><p class="wiki-lede">Sicherheitskorrekturen werden nur für das neueste öffentliche Release unterstützt. Aktualisiere die App vor einer Meldung, sofern das Problem nicht auch mit der neuesten Version auftritt.</p>
-      <section class="wiki-section"><h2>Sicherheitslücke melden</h2><p>Veröffentliche keine Tokens, Konfigurationsdateien, Protokolle, Screenshots mit Geheimnissen oder Details zur Ausnutzung in einem öffentlichen Issue. Nutze <a class="wiki-muted-link" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/security/advisories/new" target="_blank" rel="noopener">private Meldung von Sicherheitslücken auf GitHub</a>, die für dieses Repository aktiviert ist.</p></section>
-      <section class="wiki-section"><h2>Absicherung der erweiterten Metadaten</h2><ul><li>Der Debug-Port wird zufällig aus einem hohen lokalen Portbereich ausgewählt.</li><li>Der ausgewählte Port wird für die Dauer der App-Sitzung im Arbeitsspeicher gespeichert.</li><li>Die App überprüft die Amazon-Seite, die genaue Zielkennung, den ausgewählten Loopback-Port, die WebSocket-URL und den Listener-Besitz.</li><li>Der übliche DevTools-Port <code>9222</code> wird nicht zum Starten von Amazon Music verwendet.</li></ul></section>
-      <section class="wiki-section"><h2>Tokens und Geheimnisse</h2><p>Tokens von Last.fm und ListenBrainz werden, sofern aktiviert, im Windows-Anmeldeinformationsverwaltung gespeichert. Eine mit DPAPI geschützte lokale Datei dient nur als geprüfte Ausweichlösung für die Kompatibilität. In Diagnoseberichten werden bekannte Token-Werte unkenntlich gemacht; das App-Datenverzeichnis sollte dennoch als vertraulich behandelt werden.</p></section>
-      <section class="wiki-section"><h2>Updates</h2><p>Der Updater akzeptiert nur das vorgesehene GitHub-Repository und die vorgesehenen Asset-Hosts, setzt Größenbeschränkungen durch und verlangt vor einer automatischen Installation das separate Asset <code>AmazonMusicRPC_Setup.exe.sha256</code>. Ein manuell gestarteter GitHub-Actions-Workflow erstellt offizielle Artefakte als unveröffentlichte Entwürfe, die anschließend von den Maintainer:innen geprüft werden.</p></section>
-      <section class="wiki-section"><h2>Links zum Melden</h2><p><a class="wiki-muted-link" href="https://github.com/eripum9/Amazon-Music-Discord-RPC/issues" target="_blank" rel="noopener">GitHub-Issue öffnen</a></p></section>
+      <div class="wiki-kicker">Sicherheit</div><h1 class="wiki-title">Sicherheitsrichtlinie</h1>
+      <p class="wiki-lede">Lade die App über die offizielle GitHub-Release-Seite herunter und melde Sicherheitslücken vertraulich.</p>
+      <section class="wiki-section">
+        <h2>Sicherheitslücke melden</h2>
+        <p>Nutze die <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/security/advisories/new">vertrauliche Meldung auf GitHub</a>. Veröffentliche keine Details zur Ausnutzung, Zugangsdaten, Konfigurationsdateien oder vertraulichen Screenshots.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Lokaler Metadatenzugriff</h2>
+        <p>Bei erweiterten Metadaten prüft RPC vor dem Verbindungsaufbau den Prozess am lokalen Port und die Amazon-Music-Seite. Ein gespeicherter Port allein reicht nicht aus. Andere Prozesse auf deinem Gerät können die Debugging-Schnittstelle möglicherweise erreichen. Deaktiviere erweiterte Metadaten und starte Amazon Music normal neu, um sie zu schließen.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Kontoschutz</h2>
+        <p>Unter Windows schützt v6 Scrobbling-Zugangsdaten per DPAPI für dein Benutzerkonto. Halte Profile und Sicherungen vertraulich. Prüfe die <a href="../privacy/">Hinweise zu Speicherung und Datenschutz</a>, bevor du Diagnosedaten weitergibst.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Integrität des Installers</h2>
+        <p>Folge bei manuellen Downloads der <a href="../getting-started/#windows">Anleitung zur SHA-256-Prüfung</a>. Der Updater prüft den Installer anhand der Release-Prüfsumme und verfügbarer GitHub-Hashes, bevor er den Start anbietet. Eine Prüfsumme ist kein Signaturnachweis.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

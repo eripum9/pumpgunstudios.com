@@ -16,12 +16,28 @@
     <details class="wiki-navigation" open><summary>Dokumentation</summary><nav class="wiki-sidebar" aria-label="Wiki-Navigation"><a href="/de/Amazon-Music-Discord-RPC/wiki/">Wiki-Startseite</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/">Funktionen</a><a class="active" aria-current="page" href="/de/Amazon-Music-Discord-RPC/wiki/features/scrobbling/">Scrobbling</a><a href="/de/Amazon-Music-Discord-RPC/wiki/features/privacy-controls/">Datenschutzeinstellungen</a><a href="/de/Amazon-Music-Discord-RPC/wiki/troubleshooting/">Fehlerbehebung</a></nav></details>
     <article>
       <a href="/de/Amazon-Music-Discord-RPC/wiki/features/" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Zurück zu den Funktionen</a>
-      <div class="wiki-kicker">Funktion</div><h1 class="wiki-title">Scrobbling mit Last.fm und ListenBrainz</h1><p class="wiki-lede">Scrobbling ist optional. Der Hörverlauf wird nur dann an Last.fm oder ListenBrainz gesendet, wenn du die Funktion aktivierst.</p>
-      <section class="wiki-section"><h2>Was die Funktion macht</h2><p>Nach ausreichend langer Wiedergabe sendet die App „Jetzt läuft“-Aktualisierungen und gültige Scrobbles an den ausgewählten Dienst.</p></section>
-      <section class="wiki-section"><h2>Einrichtung</h2><p>Öffne Settings. Melde dich über den bereitgestellten Button bei Last.fm an oder füge ein ListenBrainz-Benutzertoken ein und überprüfe es.</p></section>
-      <section class="wiki-section"><h2>Tokens löschen</h2><p>Verwende Clear Scrobbling Tokens in Settings, wenn du beide Dienste trennen und neu anfangen möchtest.</p></section>
-      <section class="wiki-section"><h2>Was du prüfen solltest</h2><ul><li>Verbinde Last.fm erneut, wenn der Dienst als nicht authentifiziert angezeigt wird.</li><li>Füge ein neues ListenBrainz-Token ein, wenn die Prüfung fehlschlägt.</li><li>Die private Sitzung kann das Scrobbling pausieren, solange sie aktiviert ist.</li></ul></section>
-      <section class="wiki-section"><h2>Datenschutzhinweise</h2><p>Tokens werden lokal in der App-Konfiguration gespeichert. Diagnose und Protokollansichten bereinigen bekannte Tokenwerte. Behandle Konfigurationsdateien trotzdem vertraulich.</p></section>
+      <div class="wiki-kicker">Funktion</div><h1 class="wiki-title">Scrobbling mit Last.fm und ListenBrainz</h1>
+      <p class="wiki-lede">Unter Settings → Scrobbling kannst du den aktuellen Titel und deinen Hörverlauf an Last.fm oder ListenBrainz senden. Beide Dienste sind optional.</p>
+      <section class="wiki-section">
+        <h2>Last.fm</h2>
+        <p>Aktiviere <strong>Last.fm scrobbling</strong>, wähle <strong>Authenticate</strong> und bestätige den Zugriff im Browser. Wechsle zurück zu RPC, wähle <strong>Complete authentication</strong> und speichere.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>ListenBrainz</h2>
+        <p>Aktiviere <strong>ListenBrainz scrobbling</strong>. Rufe über <strong>Get token</strong> dein Benutzertoken ab, füge es ein, wähle <strong>Validate token</strong> und speichere. Ein leeres Feld behält das gespeicherte Token bei.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Fehlende Titel</h2>
+        <p>Prüfe dein Konto in Settings und achte in Diagnostics auf Fehlermeldungen. Ein Titel muss lange genug laufen, um gezählt zu werden. Private Sitzungen und Stichwortfilter können die Übermittlung pausieren.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Gespeicherte Konten</h2>
+        <p>Windows v6 schützt Zugangsdaten per DPAPI für dein Benutzerkonto. Wähle zweimal <strong>Clear scrobbling tokens</strong>, um beide Dienste zu trennen.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Wechsel von v5</h2>
+        <p>Beende v5 und lass es installiert. Folge der <a href="../../getting-started/#migration">Anleitung zum Wechsel</a>, um deine Einstellungen und Scrobbling-Konten zu übernehmen.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>

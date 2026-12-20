@@ -16,14 +16,28 @@
     <details class="wiki-navigation" open><summary>Documentation</summary><nav class="wiki-sidebar" aria-label="Wiki navigation"><a href="../../">Wiki Home</a><a href="../">Features</a><a class="active" aria-current="page" href="./">Updater &amp; Installer</a><a href="../../security/">Security</a><a href="../../faq/">Q&amp;A</a></nav></details>
     <article>
       <a href="../" class="wiki-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Features</a>
-      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Updater &amp; Installer</h1><p class="wiki-lede">The installer is meant to keep setup normal for Windows users, with no Python setup required.</p>
-      <section class="wiki-section"><h2>Installer behavior</h2><p>The installer adds the app, optional shortcuts, optional startup entry, and Windows uninstall registration.</p></section>
-      <section class="wiki-section"><h2>Updater behavior</h2><p>The updater checks the official GitHub repository, shows release notes, opens the release page, and requires the detached <code>AmazonMusicRPC_Setup.exe.sha256</code> asset before automatic installation. Redirect hosts, asset names, sizes, and the downloaded hash are validated.</p></section>
-      <section class="wiki-section"><h2>Official builds</h2><p>Official artifacts are built only by a manually triggered GitHub Actions workflow from the current release branch. Tests, dependency auditing, a clean frozen build, installer smoke tests, Defender scanning when available, an SBOM, and provenance attestations run before an unpublished draft is created for maintainer review.</p></section>
-      <section class="wiki-section"><h2>Build from source</h2><p>Windows app source, dependencies, icons, and packaging files are stored in the repository's <code>Windows/</code> folder. From the repository root, install dependencies and run from source with:</p><p><code>pip install -r Windows/requirements.txt</code></p><p><code>python Windows/main.py</code></p><p>Build the executable with:</p><p><code>pyinstaller Windows/AmazonMusicRPC.spec --noconfirm --workpath Windows/build --distpath Windows/dist</code></p><p>Build the installer with Inno Setup:</p><p><code>"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" Windows\installer.iss</code></p><p>The installer output is written to <code>Windows/installer_output/AmazonMusicRPC_Setup.exe</code>. The helper script <code>Windows\build.bat</code> runs both steps.</p></section>
-      <section class="wiki-section"><h2>Verify an installer</h2><p>Run this in PowerShell and compare the result with the matching <code>AmazonMusicRPC_Setup.exe.sha256</code> release asset:</p><p><code>Get-FileHash .\AmazonMusicRPC_Setup.exe -Algorithm SHA256</code></p></section>
-      <section class="wiki-section"><h2>Uninstall</h2><p>The installer removes installed files, startup entries, logs, config data, and Amazon Music metadata launcher shortcuts during uninstall.</p></section>
-      <section class="wiki-section"><h2>SmartScreen notes</h2><p>Windows can warn because the installer is unsigned. Download only from the GitHub release page and verify hashes when possible.</p></section>
+      <div class="wiki-kicker">Feature</div><h1 class="wiki-title">Updater &amp; Installer</h1>
+      <p class="wiki-lede">Get the Windows installer and its matching checksum from <a href="https://github.com/eripum9/Amazon-Music-Discord-RPC/releases/latest">GitHub Releases</a>.</p>
+      <section class="wiki-section">
+        <h2>Before installing</h2>
+        <p>Check the release version and <a href="../../getting-started/#windows">verify the SHA-256 checksum</a> before running setup. Stop if the checksum is missing or different.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Upgrade from v5</h2>
+        <p>Quit v5 and leave it installed. Follow the <a href="../../getting-started/#migration">migration instructions</a> to copy your settings and scrobbling accounts.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Check for updates</h2>
+        <p>Choose <strong>Updates</strong> in the tray or <strong>Check for updates</strong> under Settings → Network &amp; Updates. Automatic checks run after startup if enabled and setup is complete.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Download and install</h2>
+        <p>RPC offers newer stable releases only. It asks before downloading, verifies the checksum and any GitHub asset digests, then asks again before starting setup. Save pending edits first.</p>
+      </section>
+      <section class="wiki-section">
+        <h2>Uninstall</h2>
+        <p>Remove Amazon Music RPC from Windows Settings → Apps. This removes the v6 program and startup entry. The profile and protected credentials remain in <code>%APPDATA%\dev.eripum9.amazonmusicrpc.v6</code>.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><small>&copy; 2026 PumpgunStudios</small></footer>
